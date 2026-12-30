@@ -1,78 +1,80 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five-Minute Fashion Dash</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortella's Dress Up</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#382944;background:linear-gradient(135deg,#ffe0ef,#e9e0ff,#d9f7ec);min-height:100vh}header{display:flex;justify-content:space-between;padding:18px 5%;font-weight:900}main{max-width:1050px;margin:auto;padding:12px 20px 40px}.hero{text-align:center}.hero h1{font-size:clamp(32px,5vw,52px);margin:8px}.hero p{color:#74627d}.grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:16px}.panel{background:#fffdf9;border:3px solid white;border-radius:24px;padding:18px;box-shadow:0 12px 30px #674b7718}.inspo{text-align:center;background:#f7e8ff;border-radius:18px;padding:16px}.big{font-size:86px}.center{text-align:center}.timer{font-size:44px;font-weight:1000;color:#e84e96}.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden}.bar i{display:block;background:#ff6fae;height:100%;width:100%}.person{font-size:90px}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice,button{border:0;border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer}.choice{background:white;border:2px solid #eee0f1}.choice.sel{background:#ffe0ef;border-color:#ed609f}.btn{background:#ed609f;color:white;margin:12px 5px 0}.hint{background:#fff4c9;padding:12px;border-radius:12px;margin-top:12px;font-size:13px}.muted{font-size:13px;color:#75677e}.result{display:none;text-align:center;background:white;border-radius:18px;padding:18px;margin-top:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}.person{font-size:70px}}
-
-.accountBtn{background:#8c63d9;color:white;margin:0}.accountPanel{display:none;position:fixed;inset:0;background:#38294488;z-index:10;align-items:center;justify-content:center;padding:16px}.accountPanel.show{display:flex}.accountCard{background:white;border-radius:22px;padding:24px;width:min(420px,100%);box-shadow:0 15px 50px #38294455}.accountCard input{width:100%;padding:12px;border:2px solid #eadced;border-radius:10px;margin:7px 0 12px;font:inherit}.accountCard .btn{margin:5px 3px}.accountMsg{min-height:24px;color:#76518d;font-size:13px}.accountClose{float:right;background:#f4eafa}
-</style></head><body><header><div>✨ FIVE-MINUTE FASHION DASH</div><div><button class="accountBtn" id="accountOpen">👤 Account</button> 💎 Gems: <span id="gems">8</span></div></header><main><div class="hero"><h1>Ready, set, STYLE! 💄</h1><p>Make up your star and build the perfect outfit before time runs out.</p></div><div class="grid">
-<section class="panel"><h3>📸 Style inspiration</h3><div class="inspo"><div class="big" id="inspo">👩‍🎤</div><b id="look">Pop Star Sparkle</b><div class="muted" id="tags">Pink • Glitter • Stage-ready</div></div><p class="muted">Match the inspiration with your outfit, makeup and accessory.</p><div class="hint" id="hint">💡 Hints cost 3 gems.</div><button class="btn" id="hintBtn">💎 Get a hint (3 gems)</button></section>
-<section class="panel center"><div class="muted">TIME LEFT</div><div class="timer" id="timer">05:00</div><div class="bar"><i id="bar"></i></div><div class="person" id="person">👩🏻</div><h2 id="name">Mia</h2><p class="muted" id="brief">A bold look for a night out!</p><h3>👗 Outfit</h3><div class="choices" id="clothes"></div><h3>💋 Makeup</h3><div class="choices" id="makeup"></div><h3>✨ Accessory</h3><div class="choices" id="accessories"></div><button class="btn" id="finish">Finish my look!</button><button class="btn" id="next">New person ↻</button><p class="muted" id="status">Pick one item in every category.</p></section>
-<section class="panel"><h3>🌟 Style checklist</h3><div id="check">⬜ Outfit<br>⬜ Makeup<br>⬜ Accessory</div><hr><h3>💎 Gem wallet</h3><div class="big" style="font-size:34px">💎 <span id="wallet">8</span></div><p class="muted">Earn gems by matching the inspiration. Spend 3 gems for a hint!</p><div class="hint">Style tip: match the colors and mood. Have fun experimenting!</div></section></div><div class="result" id="result"><h2 id="resultTitle">Amazing style! 🎉</h2><p id="resultText"></p><button class="btn" id="again">Style another person</button></div>
-<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="muted">Create an account to save your gems and game progress on any device.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="btn" id="signUpBtn">Create account</button><button class="btn" id="signInBtn">Log in</button><button class="btn" id="signOutBtn" style="display:none">Log out</button></div></div>
+:root{--pink:#ff78b7;--purple:#9b78e8;--ink:#44334e;--soft:#fff1f8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#ffe6f2,#eee7ff 55%,#e1f8f1);font-family:system-ui,-apple-system,sans-serif;color:var(--ink);min-height:100vh}
+header{height:72px;padding:12px clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;background:#ffffffd9;backdrop-filter:blur(12px);box-shadow:0 3px 18px #6d4d7820;position:sticky;top:0;z-index:5}
+.brand{font-size:clamp(18px,3vw,27px);font-weight:1000;letter-spacing:-1px;color:#8b58c9}.brand span{color:#f05da2}
+.headerRight{display:flex;align-items:center;gap:10px;font-weight:850}.pill{background:#fff0a9;border-radius:99px;padding:9px 14px}
+button{font:inherit;cursor:pointer;border:0}.accountBtn,.primary{background:linear-gradient(135deg,#f46ca9,#a27be8);color:white;border-radius:14px;padding:11px 16px;font-weight:900;box-shadow:0 5px 12px #a66caa30}
+main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:center;margin:5px 0 20px}.intro h1{font-size:clamp(28px,4vw,42px);margin:0;color:#7548a9}.intro p{margin:6px;color:#806f8a}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.9fr);gap:18px;align-items:stretch}
+.stage,.closet{background:#ffffffdf;border:2px solid white;border-radius:25px;box-shadow:0 14px 35px #674b7718;padding:18px;min-width:0}
+.stageTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{background:#f4eaff;color:#8156b1;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:900}
+.scene{margin-top:12px;min-height:480px;border-radius:22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff8fd 35%,#f8d9eb 100%);display:flex;align-items:center;justify-content:center}
+.scene:before,.scene:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}.scene:before{width:280px;height:280px;top:-100px;left:-70px}.scene:after{width:220px;height:220px;bottom:-110px;right:-50px}
+.sparkle{position:absolute;font-size:24px;opacity:.8}.s1{top:12%;left:12%}.s2{top:24%;right:13%}.s3{bottom:15%;left:16%}.doll{z-index:1;text-align:center;width:100%;padding:20px 8px}.face{font-size:105px;line-height:1.1;filter:drop-shadow(0 7px 5px #68445a22)}.dollName{font-size:20px;font-weight:1000;margin:4px}.lookParts{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px auto 0;max-width:380px}.lookPart{background:#ffffffd9;border:1px solid #f0d5e7;border-radius:13px;padding:7px 10px;font-size:13px;font-weight:800}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:14px}.secondary{background:#f1e9fa;color:#7952a5;border-radius:13px;padding:10px 14px;font-weight:850}
+.closetHead{display:flex;justify-content:space-between;align-items:center}.closetHead h2{margin:0;font-size:22px}.categoryTabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tab{padding:9px 12px;border-radius:12px;background:#f6eff9;color:#745b80;font-weight:850;font-size:13px}.tab.active{background:#8c61c8;color:white;box-shadow:0 4px 10px #8c61c833}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:395px;overflow:auto;padding:2px 4px 4px 0}.item{background:#fff;border:2px solid #f1e4f1;border-radius:15px;padding:12px 9px;text-align:left;display:flex;align-items:center;gap:9px;min-height:68px;color:var(--ink);transition:.15s}.item:hover{transform:translateY(-2px);border-color:#d7b9ef}.item.selected{border-color:#ef70ad;background:#fff0f7;box-shadow:0 3px 10px #ef70ad22}.itemEmoji{font-size:26px}.itemName{font-size:13px;font-weight:850}.closetFoot{font-size:12px;color:#88798e;margin-top:12px}
+.bottomBar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.wallet{font-weight:900;background:#fff4bf;padding:10px 14px;border-radius:13px}.accountPanel{display:none;position:fixed;inset:0;background:#33233f99;z-index:20;align-items:center;justify-content:center;padding:16px}.accountPanel.show{display:flex}.accountCard{background:white;border-radius:22px;padding:24px;width:min(420px,100%);box-shadow:0 15px 50px #38294455}.accountCard input{width:100%;padding:12px;border:2px solid #eadced;border-radius:10px;margin:7px 0 12px;font:inherit}.accountCard .primary{margin:5px 3px}.accountMsg{min-height:24px;color:#76518d;font-size:13px}.accountClose{float:right;background:#f4eafa;border-radius:9px;padding:8px}
+@media(max-width:850px){.game{grid-template-columns:1fr}.scene{min-height:390px}.items{max-height:320px}}@media(max-width:480px){header{height:auto;min-height:65px}.headerRight{gap:5px}.pill{padding:8px}.accountBtn{padding:9px}.scene{min-height:340px}.face{font-size:88px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:9px 7px}}
+</style>
+</head>
+<body>
+<header><div class="brand">💖 Vortella's <span>Dress Up</span></div><div class="headerRight"><div class="pill">💎 <span id="gems">8</span></div><button class="accountBtn" id="accountOpen">👤 Account</button></div></header>
+<main>
+<div class="intro"><h1>Your Style. Your Rules. ✨</h1><p>Mix, match, and create a look that's totally you!</p></div>
+<div class="game">
+<section class="stage">
+<div class="stageTop"><strong>✨ Your fashion model</strong><span class="tag">DRESS-UP STUDIO</span></div>
+<div class="scene"><span class="sparkle s1">✦</span><span class="sparkle s2">♡</span><span class="sparkle s3">✧</span><div class="doll"><div class="face" id="face">👩🏻‍🦰</div><div class="dollName" id="modelName">Vortella</div><div class="lookParts" id="lookParts"></div></div></div>
+<div class="actions"><button class="secondary" id="randomBtn">🎲 Random outfit</button><button class="secondary" id="clearBtn">↺ Start over</button><button class="primary" id="scoreBtn">🏆 Runway score</button></div>
+<div class="bottomBar"><span class="wallet">💎 Gems: <span id="wallet">8</span></span><span class="closetFoot" id="message">Choose pieces from the wardrobe to style your model.</span></div>
+</section>
+<section class="closet">
+<div class="closetHead"><h2>🛍️ The Wardrobe</h2><span class="tag">50+ STYLE PICKS</span></div>
+<div class="categoryTabs" id="tabs"></div>
+<div class="items" id="items"></div>
+<div class="closetFoot">Tap any item to try it on. Mix different categories to make your own look!</div>
+</section>
+</div>
+<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="closetFoot">Create an account to save your gems and progress.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="primary" id="signUpBtn">Create account</button><button class="primary" id="signInBtn">Log in</button><button class="primary" id="signOutBtn" style="display:none">Log out</button></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const people=[
-{name:"Mia",emoji:"👩🏻",brief:"A bold look for a night out!",look:"Pop Star Sparkle",inspo:"👩‍🎤",tags:"Pink • Glitter • Stage-ready",clothes:["Sparkle dress","Pink jacket","Black jeans"],makeup:["Pink shimmer","Bold eyeliner","Glossy lips"],accessories:["Star earrings","Shiny purse","Heart sunglasses"],hint:"Try something sparkly and pink for a pop-star feel.",best:["Sparkle dress","Pink shimmer","Star earrings"]},
-{name:"Zoe",emoji:"👩🏽",brief:"A sunny, beachy afternoon look!",look:"Tropical Daydream",inspo:"👒",tags:"Aqua • Flowers • Breezy",clothes:["Floral dress","Aqua top","White shorts"],makeup:["Peach glow","Coral lips","Soft shimmer"],accessories:["Flower clip","Shell necklace","Sun hat"],hint:"Light colors and a flower detail fit this sunny theme.",best:["Floral dress","Peach glow","Flower clip"]},
-{name:"Kai",emoji:"🧑🏾",brief:"A cool city adventure!",look:"Street Style Star",inspo:"🧢",tags:"Denim • Cool • Casual",clothes:["Denim jacket","Graphic tee","Cargo pants"],makeup:["Fresh face","Silver detail","Berry tint"],accessories:["Cool cap","Sneakers","Chain necklace"],hint:"Go casual and cool: denim and a street-style accessory.",best:["Denim jacket","Fresh face","Cool cap"]},
-{name:"Luna",emoji:"👩🏼",brief:"A dreamy garden party!",look:"Fairy Garden",inspo:"🧚",tags:"Lavender • Soft • Magical",clothes:["Lavender gown","Pastel cardigan","Tulle skirt"],makeup:["Lilac sparkle","Rosy cheeks","Glossy lips"],accessories:["Butterfly clips","Pearl necklace","Flower crown"],hint:"Pastels, soft makeup, and something floral make the magic.",best:["Lavender gown","Lilac sparkle","Flower crown"]},
-{name:"Noah",emoji:"👨🏻",brief:"A confident concert look!",look:"Rock Show Ready",inspo:"🎸",tags:"Black • Bold • Edgy",clothes:["Leather-look jacket","Band tee","Dark jeans"],makeup:["Smoky eyes","Silver liner","Natural glow"],accessories:["Stud bracelet","Black boots","Cool shades"],hint:"Choose darker clothes and one bold, edgy detail.",best:["Leather-look jacket","Smoky eyes","Black boots"]}
-];let idx=-1,gems=8,left=300,chosen={},done=false,clock;
-const $=id=>document.getElementById(id);function gem(){ $("gems").textContent=$("wallet").textContent=gems}
-function timer(){clearInterval(clock);left=300;$("timer").textContent="05:00";$("bar").style.width="100%";clock=setInterval(()=>{if(done)return;left--; $("timer").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("bar").style.width=left/3+"%";if(left<=0)finish(true)},1000)}
-function check(){$("check").innerHTML=["clothes","makeup","accessories"].map((k,i)=>(chosen[k]?"✅ ":"⬜ ")+["Outfit","Makeup","Accessory"][i]+(chosen[k]?" — "+chosen[k]:"")).join("<br>")}
-function render(id,arr){$(id).innerHTML="";arr.forEach(v=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{if(done)return;chosen[id]=v;[...$(id).children].forEach(x=>x.classList.toggle("sel",x===b));check()};$(id).append(b)})}
-function next(){idx=(idx+1)%people.length;let p=people[idx];chosen={};done=false;$("person").textContent=p.emoji;$("name").textContent=p.name;$("brief").textContent=p.brief;$("look").textContent=p.look;$("inspo").textContent=p.inspo;$("tags").textContent=p.tags;$("hint").textContent="💡 Hints cost 3 gems.";$("hintBtn").disabled=false;$("finish").disabled=false;$("result").style.display="none";$("status").textContent="Pick one item in every category.";["clothes","makeup","accessories"].forEach(k=>render(k,p[k]));check();timer()}
-function finish(timeout=false){if(done)return;done=true;clearInterval(clock);$("finish").disabled=true;let p=people[idx],score=["clothes","makeup","accessories"].filter((k,i)=>chosen[k]===p.best[i]).length;gems+=score===3?5:score===2?3:score===1?1:0;gem();$("result").style.display="block";$("resultTitle").textContent=timeout?"⏰ Time's up!":"🎉 Look complete!";$("resultText").textContent="You matched "+score+" out of 3 inspiration picks. "+(score===3?"Perfect! You earned 5 gems.":score===2?"Great work! You earned 3 gems.":score===1?"Nice try! You earned 1 gem.":"Keep experimenting — try another look!");$("status").textContent="Round finished. Start a new person to play again."}
-$("hintBtn").onclick=()=>{if(gems<3){$("hint").textContent="Not enough gems — finish a look to earn more!";return}gems-=3;gem();$("hint").textContent="💡 "+people[idx].hint;$("hintBtn").disabled=true};$("finish").onclick=()=>{if(Object.keys(chosen).length!==3){$("status").textContent="Choose an outfit, makeup and accessory first!";return}finish()};$("next").onclick=next;$("again").onclick=next;next();
-function gem(){ $("gems").textContent=$("wallet").textContent=gems; if(typeof savePlayer==="function")savePlayer()}
-
+const wardrobe={
+"Hair":[["💇🏻‍♀️","Long waves"],["👩🏻‍🦰","Copper curls"],["👱🏻‍♀️","Blonde bob"],["👩🏽‍🦱","Curly volume"],["🧑🏻‍🎤","Pop star hair"],["👸🏻","Princess updo"],["🦋","Butterfly clips"]],
+"Tops":[["👚","Pink blouse"],["🧥","Denim jacket"],["👕","Graphic tee"],["🩷","Heart sweater"],["🪡","Lace corset"],["🧶","Cozy cardigan"],["🧥","Leather jacket"],["👔","Chic shirt"]],
+"Bottoms":[["👖","Wide-leg jeans"],["🩳","Denim shorts"],["👗","Pleated skirt"],["🩷","Pink mini skirt"],["🩰","Tulle skirt"],["🖤","Black trousers"],["🌸","Floral skirt"]],
+"Dresses":[["👗","Pink party dress"],["💃","Sparkle gown"],["🌼","Floral sundress"],["🧚","Fairy dress"],["🖤","Little black dress"],["👑","Royal ball gown"],["🎀","Coquette dress"],["🌊","Satin slip dress"]],
+"Shoes":[["👠","Pink heels"],["👢","Platform boots"],["👟","Cool sneakers"],["🩰","Ballet flats"],["👡","Strappy sandals"],["🥾","Combat boots"]],
+"Bags":[["👜","Mini handbag"],["🎒","Cute backpack"],["👛","Heart purse"],["🛍️","Shopping tote"],["💼","Chic shoulder bag"]],
+"Jewelry":[["💎","Diamond necklace"],["📿","Pearl necklace"],["✨","Gold earrings"],["💖","Heart earrings"],["🌙","Moon pendant"],["👑","Sparkle tiara"],["💍","Rings"]],
+"Makeup":[["💄","Pink lipstick"],["💋","Glossy lips"],["✨","Glitter eyes"],["🌸","Rosy blush"],["🖤","Smoky eyes"],["🪞","Soft glam"]]
+};
+const cats=Object.keys(wardrobe);let activeCat="Hair",gems=8,chosen={};const $=id=>document.getElementById(id);
+function gem(){ $("gems").textContent=$("wallet").textContent=gems;if(typeof savePlayer==="function")savePlayer()}
+function drawTabs(){ $("tabs").innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c===activeCat?" active":"");b.textContent=c;b.onclick=()=>{activeCat=c;drawTabs();drawItems()};$("tabs").append(b)})}
+function drawItems(){ $("items").innerHTML="";wardrobe[activeCat].forEach(([emoji,name])=>{const b=document.createElement("button");b.className="item"+(chosen[activeCat]===name?" selected":"");b.innerHTML='<span class="itemEmoji">'+emoji+'</span><span class="itemName">'+name+'</span>';b.onclick=()=>{chosen[activeCat]=name;drawItems();drawLook()};$("items").append(b)})}
+function drawLook(){const parts=Object.entries(chosen);$("lookParts").innerHTML=parts.length?parts.map(([k,v])=>'<span class="lookPart">'+k+': '+v+'</span>').join(""):'<span class="lookPart">Your outfit is waiting ✨</span>';const hair=chosen.Hair||"Long waves";$("face").textContent=hair==="Copper curls"?"👩🏻‍🦰":hair==="Blonde bob"?"👱🏻‍♀️":hair==="Curly volume"?"👩🏽‍🦱":hair==="Princess updo"?"👸🏻":hair==="Pop star hair"?"🧑🏻‍🎤":"👩🏻‍🦰';}
+function randomLook(){cats.forEach(c=>{const list=wardrobe[c];chosen[c]=list[Math.floor(Math.random()*list.length)][1]});drawTabs();drawItems();drawLook();$("message").textContent="A fresh look! Keep mixing and matching."}
+$("randomBtn").onclick=randomLook;$("clearBtn").onclick=()=>{chosen={};drawItems();drawLook();$("message").textContent="Fresh canvas! Create a brand-new outfit."};
+$("scoreBtn").onclick=()=>{const count=Object.keys(chosen).length;if(count<3){$("message").textContent="Pick at least 3 fashion pieces before the runway!";return}const earned=Math.min(8,Math.floor(count*1.2));gems+=earned;gem();$("message").textContent="Gorgeous! Your runway look earned "+earned+" gems. 💖"};
+drawTabs();drawItems();drawLook();
 const SUPABASE_URL="https://qvrvuquwtmvwetjvpzzp.supabase.co";
 const SUPABASE_KEY="sb_publishable__Mq60zpMtR5m9ggJYj_2HQ_nfr2DFyZ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let activeUser=null,saveTimer;
-const accountPanel=document.getElementById("accountPanel");
-document.getElementById("accountOpen").onclick=()=>accountPanel.classList.add("show");
-document.getElementById("accountClose").onclick=()=>accountPanel.classList.remove("show");
-function accountMessage(t){document.getElementById("accountMsg").textContent=t}
-function accountEmail(){return document.getElementById("accountUsername").value.trim().toLowerCase()+"@users.dressupqueen.invalid"}
-async function savePlayer(){
- if(!activeUser)return;
- clearTimeout(saveTimer);
- saveTimer=setTimeout(async()=>{
-  const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:Math.max(idx+1,0),updated_at:new Date().toISOString()});
-  if(error)accountMessage("Save error: "+error.message);
- },400);
-}
-async function loadPlayer(user){
- activeUser=user;
- const {data,error}=await db.from("player_saves").select("gems,round_index").eq("user_id",user.id).maybeSingle();
- if(error){accountMessage(error.message);return}
- if(data){gems=data.gems;gem();idx=data.round_index-1;next();}
- else await db.from("player_saves").insert({user_id:user.id,gems,round_index:Math.max(idx+1,0)});
- document.getElementById("accountOpen").textContent="👤 "+(user.user_metadata?.username||"My account");
- document.getElementById("signOutBtn").style.display="inline-block";
-}
-document.getElementById("signUpBtn").onclick=async()=>{
- const username=document.getElementById("accountUsername").value.trim();
- const password=document.getElementById("accountPassword").value;
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){accountMessage("Use 3–20 letters, numbers or underscores.");return}
- if(password.length<6){accountMessage("Password must be at least 6 characters.");return}
- const {data,error}=await db.auth.signUp({email:username.toLowerCase()+"@users.dressupqueen.invalid",password,options:{data:{username}}});
- if(error){accountMessage(error.message);return}
- if(data.session){const p=await db.from("player_profiles").insert({id:data.user.id,username});if(p.error){accountMessage("Account created, but username may already be taken: "+p.error.message);return}await loadPlayer(data.user);accountMessage("Account created! Your progress will save.");}
- else accountMessage("Account created. Supabase email confirmation must be disabled for username-only accounts; then log in.");
-};
-document.getElementById("signInBtn").onclick=async()=>{
- const username=document.getElementById("accountUsername").value.trim();
- const password=document.getElementById("accountPassword").value;
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){accountMessage("Enter your username.");return}
- const {data,error}=await db.auth.signInWithPassword({email:username.toLowerCase()+"@users.dressupqueen.invalid",password});
- if(error){accountMessage(error.message);return}
- await loadPlayer(data.user);accountMessage("Welcome back! Your save is loaded.");
-};
-document.getElementById("signOutBtn").onclick=async()=>{await db.auth.signOut();activeUser=null;accountMessage("Logged out.");document.getElementById("accountOpen").textContent="👤 Account";document.getElementById("signOutBtn").style.display="none"};
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let activeUser=null,saveTimer;
+const accountPanel=$("accountPanel");$("accountOpen").onclick=()=>accountPanel.classList.add("show");$("accountClose").onclick=()=>accountPanel.classList.remove("show");
+function accountMessage(t){$("accountMsg").textContent=t}
+function savePlayer(){if(!activeUser)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:0,updated_at:new Date().toISOString()});if(error)accountMessage("Save error: "+error.message)},400)}
+async function loadPlayer(user){activeUser=user;const {data,error}=await db.from("player_saves").select("gems").eq("user_id",user.id).maybeSingle();if(error){accountMessage(error.message);return}if(data){gems=data.gems;gem()}else await db.from("player_saves").insert({user_id:user.id,gems,round_index:0});$("accountOpen").textContent="👤 "+(user.user_metadata?.username||"My account");$("signOutBtn").style.display="inline-block"}
+$("signUpBtn").onclick=async()=>{const username=$("accountUsername").value.trim(),password=$("accountPassword").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){accountMessage("Use 3–20 letters, numbers or underscores.");return}if(password.length<6){accountMessage("Password must be at least 6 characters.");return}const {data,error}=await db.auth.signUp({email:username.toLowerCase()+"@users.dressupqueen.invalid",password,options:{data:{username}}});if(error){accountMessage(error.message);return}if(data.session){const p=await db.from("player_profiles").insert({id:data.user.id,username});if(p.error){accountMessage("Account created, but username may already be taken: "+p.error.message);return}await loadPlayer(data.user);accountMessage("Account created! Your progress will save.")}else accountMessage("Account created. Email confirmation must be disabled in Supabase for username-only accounts.")};
+$("signInBtn").onclick=async()=>{const username=$("accountUsername").value.trim(),password=$("accountPassword").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){accountMessage("Enter your username.");return}const {data,error}=await db.auth.signInWithPassword({email:username.toLowerCase()+"@users.dressupqueen.invalid",password});if(error){accountMessage(error.message);return}await loadPlayer(data.user);accountMessage("Welcome back! Your gems are loaded.")};
+$("signOutBtn").onclick=async()=>{await db.auth.signOut();activeUser=null;accountMessage("Logged out.");$("accountOpen").textContent="👤 Account";$("signOutBtn").style.display="none"};
 db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!activeUser)loadPlayer(session.user);if(!session)activeUser=null});
 (async()=>{const {data}=await db.auth.getSession();if(data.session)await loadPlayer(data.session.user)})();
 </script>
