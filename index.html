@@ -27,8 +27,6 @@ function finish(timeout=false){if(done)return;done=true;clearInterval(clock);$("
 $("hintBtn").onclick=()=>{if(gems<3){$("hint").textContent="Not enough gems — finish a look to earn more!";return}gems-=3;gem();$("hint").textContent="💡 "+people[idx].hint;$("hintBtn").disabled=true};$("finish").onclick=()=>{if(Object.keys(chosen).length!==3){$("status").textContent="Choose an outfit, makeup and accessory first!";return}finish()};$("next").onclick=next;$("again").onclick=next;next();
 function gem(){ $("gems").textContent=$("wallet").textContent=gems; if(typeof savePlayer==="function")savePlayer()}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
 const SUPABASE_URL="https://qvrvuquwtmvwetjvpzzp.supabase.co";
 const SUPABASE_KEY="sb_publishable__Mq60zpMtR5m9ggJYj_2HQ_nfr2DFyZ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
