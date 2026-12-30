@@ -64,7 +64,7 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 </section>
 </div>
 </div>
-<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="closetFoot">Create an account to save your gems and progress.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="primary" id="signUpBtn">Create account</button><button class="primary" id="signInBtn">Log in</button><button class="primary" id="signOutBtn" style="display:none">Log out</button></div></div>
+<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="closetFoot">Create an account to save your gems and progress.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="primary" id="pokiSignInBtn" type="button">🟡 Sign in with Poki</button><p class="closetFoot">Poki sign-in works when this game is opened on Poki and User Accounts are enabled.</p><button class="primary" id="signUpBtn">Create account</button><button class="primary" id="signInBtn">Log in</button><button class="primary" id="signOutBtn" style="display:none">Log out</button></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -187,6 +187,36 @@ const SUPABASE_KEY="sb_publishable__Mq60zpMtR5m9ggJYj_2HQ_nfr2DFyZ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let activeUser=null,saveTimer;
 const accountPanel=$("accountPanel");$("accountOpen").onclick=()=>accountPanel.classList.add("show");$("accountClose").onclick=()=>accountPanel.classList.remove("show");
 function accountMessage(t){$("accountMsg").textContent=t}
+let pokiPlayer=null;
+async function signInWithPoki(){
+ const btn=$("pokiSignInBtn");
+ if(!window.PokiSDK||typeof window.PokiSDK.login!=="function"||typeof window.PokiSDK.getUser!=="function"){
+  accountMessage("Poki sign-in is not available here. Open Dress Up Queen on Poki after the game is accepted and User Accounts are enabled.");
+  return;
+ }
+ btn.disabled=true;btn.textContent="Connecting to Poki…";
+ try{
+  await window.PokiSDK.login();
+  const user=await window.PokiSDK.getUser();
+  if(!user){accountMessage("You are not signed in to Poki. Try again when ready.");return}
+  pokiPlayer=user;
+  $("accountOpen").textContent="👤 "+user.username;
+  accountMessage("Signed in with Poki as "+user.username+"! ✨");
+ }catch(error){
+  accountMessage("Poki sign-in was cancelled or is unavailable. You can try again.");
+ }finally{
+  btn.disabled=false;btn.textContent="🟡 Sign in with Poki";
+ }
+}
+$("pokiSignInBtn").onclick=signInWithPoki;
+async function checkPokiPlayer(){
+ if(!window.PokiSDK||typeof window.PokiSDK.getUser!=="function")return;
+ try{
+  const user=await window.PokiSDK.getUser();
+  if(user){pokiPlayer=user;$("accountOpen").textContent="👤 "+user.username}
+ }catch(error){/* Poki accounts may be disabled or unavailable outside Poki. */}
+}
+checkPokiPlayer();
 function savePlayer(){if(!activeUser)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:0,updated_at:new Date().toISOString()});if(error)accountMessage("Save error: "+error.message)},400)}
 async function loadPlayer(user){activeUser=user;const {data,error}=await db.from("player_saves").select("gems").eq("user_id",user.id).maybeSingle();if(error){accountMessage(error.message);return}if(data){gems=data.gems;gem()}else await db.from("player_saves").insert({user_id:user.id,gems,round_index:0});$("accountOpen").textContent="👤 "+(user.user_metadata?.username||"My account");$("signOutBtn").style.display="inline-block"}
 $("signUpBtn").onclick=async()=>{const username=$("accountUsername").value.trim(),password=$("accountPassword").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){accountMessage("Use 3–20 letters, numbers or underscores.");return}if(password.length<6){accountMessage("Password must be at least 6 characters.");return}const {data,error}=await db.auth.signUp({email:username.toLowerCase()+"@users.dressupqueen.invalid",password,options:{data:{username}}});if(error){accountMessage(error.message);return}if(data.session){const p=await db.from("player_profiles").insert({id:data.user.id,username});if(p.error){accountMessage("Account created, but username may already be taken: "+p.error.message);return}await loadPlayer(data.user);accountMessage("Account created! Your progress will save.")}else accountMessage("Account created. Email confirmation must be disabled in Supabase for username-only accounts.")};
