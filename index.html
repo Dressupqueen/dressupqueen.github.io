@@ -139,7 +139,8 @@ function drawMegaItems(){
  const normal=wardrobe[activeCat].length;
  $("closetFoot").textContent=""; 
 }
-\nfunction openFeature(name){
+
+function openFeature(name){
  featurePanel.classList.add("show");featureControls.innerHTML="";featureResult.textContent="";
  const show=(title,desc)=>{featureTitle.textContent=title;featureDesc.textContent=desc};
  if(name==="battle"){show("⚔️ Fashion Battle","Your rival is ready! Build a look, then submit it for a style score.");featureButton("Battle my rival!",()=>{const score=Math.min(100,Object.keys(chosen).length*11+Math.floor(Math.random()*35));const rival=55+Math.floor(Math.random()*36);featureResult.textContent=score>=rival?"🏆 You won! "+score+"–"+rival+" style points!":"💖 Great try! "+score+"–"+rival+". Add more pieces and battle again.";});}
@@ -173,7 +174,8 @@ function drawMegaItems(){
   featureButton("🛍️ Browse 3,000 extra pieces",()=>{activeCat="Dresses";drawTabs();drawItems();featureResult.textContent="The wardrobe now includes "+megaPieceCount.toLocaleString()+" extra selectable pieces across "+cats.length+" categories. Switch categories to browse them.";});
   featureResult.textContent="3,000 unique generated styling missions · "+megaPieceCount.toLocaleString()+" extra selectable wardrobe pieces.";
  }
-\n if(name==="closet"){show("🛍️ Closet Checklist","See which wardrobe categories you have styled.");const count=cats.filter(c=>chosen[c]).length;featureResult.textContent=count+" of "+cats.length+" categories styled: "+cats.map(c=>(chosen[c]?"✅ ":"⬜ ")+c).join(" · ");featureButton("Style next empty category",()=>{const next=cats.find(c=>!chosen[c]);if(next){activeCat=next;drawTabs();drawItems();featureResult.textContent="Try something from "+next+"!";}else featureResult.textContent="🎉 Every category is styled!";});}
+
+ if(name==="closet"){show("🛍️ Closet Checklist","See which wardrobe categories you have styled.");const count=cats.filter(c=>chosen[c]).length;featureResult.textContent=count+" of "+cats.length+" categories styled: "+cats.map(c=>(chosen[c]?"✅ ":"⬜ ")+c).join(" · ");featureButton("Style next empty category",()=>{const next=cats.find(c=>!chosen[c]);if(next){activeCat=next;drawTabs();drawItems();featureResult.textContent="Try something from "+next+"!";}else featureResult.textContent="🎉 Every category is styled!";});}
 
 }
 function renderSaved(){const list=savedLooks();list.forEach((look,i)=>featureButton("Load "+look.name,()=>{chosen={...look.items};drawTabs();drawItems();drawLook();updateChallengeCheck();featureResult.textContent="Loaded "+look.name+" 💗";}));if(!list.length)featureResult.textContent="No saved looks yet. Save your first outfit!";}
