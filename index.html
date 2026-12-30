@@ -136,6 +136,8 @@ function renderSaved(){const list=savedLooks();list.forEach((look,i)=>featureBut
  if(name==="trends"){show("🔥 Trend Forecast","Pick a trend and build a look around it.");[["🎀","Coquette bows"],["🪩","Disco glam"],["👟","Sporty chic"],["🧥","Quiet luxury"],["🦋","Butterfly details"],["💿","Y2K revival"]].forEach(([e,n])=>featureButton(e+" "+n,()=>{featureResult.textContent="Trend selected: "+n+" — style your model with this trend!";$("challengeTitle").textContent="Trend: "+n;}));}
  if(name==="closet"){show("🛍️ Closet Checklist","See which wardrobe categories you have styled.");const count=cats.filter(c=>chosen[c]).length;featureResult.textContent=count+" of "+cats.length+" categories styled: "+cats.map(c=>(chosen[c]?"✅ ":"⬜ ")+c).join(" · ");featureButton("Style next empty category",()=>{const next=cats.find(c=>!chosen[c]);if(next){activeCat=next;drawTabs();drawItems();featureResult.textContent="Try something from "+next+"!";}else featureResult.textContent="🎉 Every category is styled!";});}
 
+}
+function renderSaved(){const list=savedLooks();list.forEach((look,i)=>featureButton("Load "+look.name,()=>{chosen={...look.items};drawTabs();drawItems();drawLook();updateChallengeCheck();featureResult.textContent="Loaded "+look.name+" 💗";}));if(!list.length)featureResult.textContent="No saved looks yet. Save your first outfit!";}
 document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>openFeature(b.dataset.feature)));
 drawTabs();drawItems();drawLook();
 $("playGameBtn").onclick=()=>{$("homeScreen").style.display="none";$("gameScreen").style.display="block";startChallenge()};
