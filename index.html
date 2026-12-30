@@ -64,7 +64,7 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 </section>
 </div>
 </div>
-<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="closetFoot">Create an account to save your gems and progress.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="primary" id="pokiSignInBtn" type="button">🟡 Sign in with Poki</button><p class="closetFoot">Poki sign-in works when this game is opened on Poki and User Accounts are enabled.</p><button class="primary" id="signUpBtn">Create account</button><button class="primary" id="signInBtn">Log in</button><button class="primary" id="signOutBtn" style="display:none">Log out</button></div></div>
+<div class="accountPanel" id="accountPanel"><div class="accountCard"><button class="accountClose" id="accountClose">✕</button><h2>💖 Dressup Queen Account</h2><p class="closetFoot">Create an account to save your gems and progress.</p><label>Username</label><input id="accountUsername" maxlength="20" autocomplete="username" placeholder="Your username"><label>Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><div class="accountMsg" id="accountMsg"></div><button class="primary" id="pokiSignInBtn" type="button">🟡 Sign in with Poki</button><p class="closetFoot">Poki sign-in works when this game is opened on Poki and User Accounts are enabled.</p><button class="primary" id="googleSignInBtn" type="button">🌐 Continue with Google</button><button class="primary" id="microsoftSignInBtn" type="button">🪟 Continue with Microsoft</button><p class="closetFoot">Google and Microsoft sign-in require their providers to be enabled in the Dress Up Queen Supabase project.</p><button class="primary" id="signUpBtn">Create account</button><button class="primary" id="signInBtn">Log in</button><button class="primary" id="signOutBtn" style="display:none">Log out</button></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -187,6 +187,17 @@ const SUPABASE_KEY="sb_publishable__Mq60zpMtR5m9ggJYj_2HQ_nfr2DFyZ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let activeUser=null,saveTimer;
 const accountPanel=$("accountPanel");$("accountOpen").onclick=()=>accountPanel.classList.add("show");$("accountClose").onclick=()=>accountPanel.classList.remove("show");
 function accountMessage(t){$("accountMsg").textContent=t}
+async function signInWithProvider(provider,label){
+ const btn=$(provider==="google"?"googleSignInBtn":"microsoftSignInBtn");
+ btn.disabled=true;accountMessage("Connecting to "+label+"…");
+ try{
+  const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});
+  if(error)accountMessage(label+" sign-in error: "+error.message);
+ }catch(error){accountMessage(label+" sign-in could not start. Check the Supabase provider settings.");}
+ finally{btn.disabled=false;}
+}
+$("googleSignInBtn").onclick=()=>signInWithProvider("google","Google");
+$("microsoftSignInBtn").onclick=()=>signInWithProvider("azure","Microsoft");
 let pokiPlayer=null;
 async function signInWithPoki(){
  const btn=$("pokiSignInBtn");
