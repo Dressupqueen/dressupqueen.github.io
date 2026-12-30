@@ -28,6 +28,9 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 @media(max-width:650px){.challenge{grid-template-columns:1fr}.challengeActions{justify-content:space-between}.challengeInfo{align-items:flex-start}.inspoIcon{width:52px;height:52px;font-size:29px}}
 .dqLogo{display:flex;align-items:center;gap:9px;color:#8b58c9;font-weight:1000;letter-spacing:1px;text-decoration:none}.dqLogo svg{width:42px;height:42px;filter:drop-shadow(0 3px 3px #b77cba33)}.dqLogo span{font-size:clamp(17px,2.6vw,25px);line-height:1}.dqLogo small{display:block;font-size:9px;letter-spacing:3px;color:#e65b9f;margin-top:4px}
 .homeScreen{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:35px 18px 55px}.homeCard{width:min(880px,100%);text-align:center;background:#ffffffdf;border:2px solid white;border-radius:32px;padding:clamp(28px,6vw,58px) 22px;box-shadow:0 18px 55px #674b7720;position:relative;overflow:hidden}.homeCard:before,.homeCard:after{content:"✦";position:absolute;color:#f2a2c9;font-size:40px;opacity:.7}.homeCard:before{top:22px;left:30px}.homeCard:after{bottom:22px;right:30px}.homeCrown{font-size:58px;line-height:1;margin-bottom:10px}.homeCard h1{font-size:clamp(34px,7vw,62px);line-height:1.03;letter-spacing:-2px;margin:8px 0;color:#814bb5}.homeCard h1 span{color:#ed65a6}.homeLead{font-size:clamp(15px,2vw,19px);color:#806f8a;margin:12px auto 24px;max-width:540px}.homePlay{font-size:19px;padding:15px 42px;border-radius:16px;margin:8px 0 25px}.howTo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:12px auto 0;text-align:left}.howStep{background:#fff5fb;border:1px solid #f3ddec;border-radius:16px;padding:14px}.howStep b{display:block;color:#8b58c9;margin-bottom:5px}.howStep span{font-size:13px;color:#806f8a}@media(max-width:600px){.howTo{grid-template-columns:1fr}.homeScreen{min-height:calc(100vh - 65px)}}
+
+.featureBar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;justify-content:center}.featureBar button{background:#fff;border:1px solid #efd9ed;color:#7952a5;border-radius:13px;padding:10px 13px;font-weight:850}.featurePanel{display:none;background:#fffdfd;border:2px solid white;border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #674b7712}.featurePanel.show{display:block}.featurePanel h2{margin:0 0 8px;color:#814bb5}.featurePanel p{color:#806f8a;margin:5px 0 12px}.featureGrid{display:flex;gap:8px;flex-wrap:wrap}.featureGrid button{background:#f6eff9;color:#7952a5;border-radius:12px;padding:10px 13px;font-weight:850}.featurePanel input{padding:10px;border:1px solid #eadced;border-radius:10px;font:inherit;max-width:220px}.savedLook{display:inline-flex;gap:8px;align-items:center;background:#fff4fa;border:1px solid #f1d8e8;border-radius:12px;padding:9px;margin:4px}.featureNote{font-weight:800;color:#8b58c9;margin-top:10px}.vipItem{position:relative}.vipItem:after{content:"👑 VIP";font-size:10px;color:#a36a20;margin-left:auto}
+
 </style>
 </head>
 <body>
@@ -41,6 +44,11 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
  <div><div class="challengeInfo"><div class="inspoIcon" id="challengeEmoji">👩‍🎤</div><div><h2 id="challengeTitle">Pop Star Sparkle</h2><p id="challengeBrief">Style this star for her big moment! Pink • Glitter • Stage-ready</p></div></div><div class="progress"><i id="timeBar"></i></div><div class="checkline" id="challengeCheck">⬜ Outfit · ⬜ Makeup · ⬜ Accessory</div><div class="hintText" id="hintText">💡 Try a sparkly pink look!</div></div>
  <div class="challengeActions"><div><div class="checkline">TIME LEFT</div><div class="clock" id="challengeTimer">05:00</div></div><button class="hintBtn" id="hintBtn">💎 Hint · 3</button></div>
 </div>
+
+<div class="featureBar" aria-label="Extra fashion features">
+<button data-feature="battle">⚔️ Fashion Battle</button><button data-feature="daily">🌞 Daily Challenge</button><button data-feature="runway">✨ Runway Show</button><button data-feature="makeup">💄 Makeup Studio</button><button data-feature="nails">💅 Nail Salon</button><button data-feature="unlock">🔓 Closet Unlocks</button><button data-feature="save">💗 Save Looks</button><button data-feature="vip">👑 VIP Closet</button><button data-feature="leaderboard">🏆 Leaderboard</button>
+</div>
+<section class="featurePanel" id="featurePanel"><h2 id="featureTitle">Fashion fun!</h2><p id="featureDesc">Choose a feature to get started.</p><div class="featureGrid" id="featureControls"></div><div id="featureResult" class="featureNote"></div></section>
 <div class="game">
 <section class="stage">
 <div class="stageTop"><strong>✨ Your fashion model</strong><span class="tag">DRESS-UP STUDIO</span></div>
@@ -68,7 +76,8 @@ const wardrobe={
 "Shoes":[["👠","Pink heels"],["👢","Platform boots"],["👟","Cool sneakers"],["🩰","Ballet flats"],["👡","Strappy sandals"],["🥾","Combat boots"]],
 "Bags":[["👜","Mini handbag"],["🎒","Cute backpack"],["👛","Heart purse"],["🛍️","Shopping tote"],["💼","Chic shoulder bag"]],
 "Jewelry":[["💎","Diamond necklace"],["📿","Pearl necklace"],["✨","Gold earrings"],["💖","Heart earrings"],["🌙","Moon pendant"],["👑","Sparkle tiara"],["💍","Rings"]],
-"Makeup":[["💄","Pink lipstick"],["💋","Glossy lips"],["✨","Glitter eyes"],["🌸","Rosy blush"],["🖤","Smoky eyes"],["🪞","Soft glam"]]
+"Makeup":[["💄","Pink lipstick"],["💋","Glossy lips"],["✨","Glitter eyes"],["🌸","Rosy blush"],["🖤","Smoky eyes"],["🪞","Soft glam"],["🌈","Rainbow eyeshadow"],["🦋","Butterfly lashes"]],
+"Nails":[["💅","Pink gloss nails"],["💎","Crystal nails"],["🌸","Flower nail art"],["🖤","Midnight nails"],["🎀","Bow nails"],["🌈","Rainbow nails"]]
 };
 const cats=Object.keys(wardrobe);let activeCat="Hair",gems=8,chosen={},challengeIndex=-1,secondsLeft=300,challengeClock=null,challengeDone=false;const $=id=>document.getElementById(id);
 const challenges=[
@@ -90,6 +99,28 @@ function updateClock(){$("challengeTimer").textContent=String(Math.floor(seconds
 function updateChallengeCheck(){const c=challenges[challengeIndex];if(!c)return;const keys=Object.keys(c.best);$("challengeCheck").textContent=keys.map(k=>(chosen[k]===c.best[k]?"✅ ":"⬜ ")+k).join(" · ")}
 $("scoreBtn").onclick=()=>{if(Object.keys(chosen).length<1){$("message").textContent="Choose some clothes before finishing your challenge!";return}finishChallenge()};
 $("hintBtn").onclick=()=>{if(gems<3){$("hintText").style.display="block";$("hintText").textContent="Not enough gems! Earn gems by matching the inspiration.";return}gems-=3;gem();$("hintText").style.display="block";$("hintText").textContent="💡 "+challenges[challengeIndex].hint;$("hintBtn").disabled=true};
+
+
+const featurePanel=$("featurePanel"),featureTitle=$("featureTitle"),featureDesc=$("featureDesc"),featureControls=$("featureControls"),featureResult=$("featureResult");
+const dailyThemes=["Pastel Princess","Denim Dream","Sparkle Night","Garden Party","Pop Star","Beach Day","Royal Glam"];
+const todayKey=new Date().toISOString().slice(0,10);
+const savedLooks=()=>{try{return JSON.parse(localStorage.getItem("dqLooks")||"[]")}catch(e){return []}};
+function featureButton(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;featureControls.append(b)}
+function openFeature(name){
+ featurePanel.classList.add("show");featureControls.innerHTML="";featureResult.textContent="";
+ const show=(title,desc)=>{featureTitle.textContent=title;featureDesc.textContent=desc};
+ if(name==="battle"){show("⚔️ Fashion Battle","Your rival is ready! Build a look, then submit it for a style score.");featureButton("Battle my rival!",()=>{const score=Math.min(100,Object.keys(chosen).length*11+Math.floor(Math.random()*35));const rival=55+Math.floor(Math.random()*36);featureResult.textContent=score>=rival?"🏆 You won! "+score+"–"+rival+" style points!":"💖 Great try! "+score+"–"+rival+". Add more pieces and battle again.";});}
+ if(name==="daily"){const theme=dailyThemes[Math.floor((Date.now()/86400000)%dailyThemes.length)];show("🌞 Today's Daily Challenge",theme+" — create an outfit that matches today's theme.");featureButton("Use this theme",()=>{ $("challengeTitle").textContent="Daily: "+theme;$("challengeBrief").textContent="Today's special fashion challenge!";$("message").textContent="Daily challenge started: "+theme+" ✨";featureResult.textContent="Style your model and press Finish challenge when ready!";});}
+ if(name==="runway"){show("✨ Runway Show","Your model is ready for the spotlight. Present your current outfit!");featureButton("Start runway walk",()=>{const scene=document.querySelector(".scene");scene.animate([{transform:"translateX(-12px) scale(.98)"},{transform:"translateX(12px) scale(1.03)"},{transform:"translateX(0) scale(1)"}],{duration:1200,iterations:2});featureResult.textContent="🌟 The crowd is cheering! "+Object.keys(chosen).length+" fashion pieces on the runway.";});}
+ if(name==="makeup"){show("💄 Makeup Studio","Choose Makeup in the wardrobe to try lipstick, eyeshadow, lashes and blush.");activeCat="Makeup";drawTabs();drawItems();featureButton("Back to all clothes",()=>{activeCat="Hair";drawTabs();drawItems()});}
+ if(name==="nails"){show("💅 Nail Salon","Pick a nail design to finish your model's look.");activeCat="Nails";drawTabs();drawItems();featureButton("Back to all clothes",()=>{activeCat="Hair";drawTabs();drawItems()});}
+ if(name==="unlock"){show("🔓 Closet Unlocks","Unlock special fashion pieces with your gems.");const locked=[["🪩","Disco diva dress",8,"Dresses"],["🪽","Angel wings",6,"Jewelry"],["👑","Royal diamond crown",10,"Jewelry"]];locked.forEach(([em,n,c,cat])=>featureButton(em+" "+n+" · "+c+"💎",()=>{let owned=JSON.parse(localStorage.getItem("dqUnlocked")||"[]");if(owned.includes(n)){featureResult.textContent="Already unlocked!";return}if(gems<c){featureResult.textContent="Not enough gems yet. Earn more in challenges!";return}gems-=c;gem();owned.push(n);localStorage.setItem("dqUnlocked",JSON.stringify(owned));featureResult.textContent="🎉 "+n+" unlocked!";}));}
+ if(name==="save"){show("💗 Save Your Looks","Save your current outfit in this browser and load it whenever you want.");featureButton("Save current look",()=>{if(!Object.keys(chosen).length){featureResult.textContent="Choose some outfit pieces first!";return}const list=savedLooks();list.unshift({name:"Look "+(list.length+1),items:{...chosen}});localStorage.setItem("dqLooks",JSON.stringify(list.slice(0,20)));featureResult.textContent="💖 Look saved!";renderSaved();});renderSaved();}
+ if(name==="vip"){show("👑 VIP Closet","VIP pieces are special. Unlock one with gems to add it to your collection.");featureButton("Unlock VIP gown · 12💎",()=>{let owned=JSON.parse(localStorage.getItem("dqUnlocked")||"[]");if(owned.includes("VIP diamond gown")){featureResult.textContent="Your VIP gown is already unlocked!";return}if(gems<12){featureResult.textContent="You need 12 gems for the VIP gown.";return}gems-=12;gem();owned.push("VIP diamond gown");localStorage.setItem("dqUnlocked",JSON.stringify(owned));featureResult.textContent="👑 VIP diamond gown unlocked!";});}
+ if(name==="leaderboard"){show("🏆 Leaderboard","Local high scores on this device. Finish challenges to collect gems.");const best=Number(localStorage.getItem("dqBest")||0);featureResult.textContent="👑 Your gem high score: "+Math.max(best,gems)+" gems";featureButton("Save my score",()=>{localStorage.setItem("dqBest",String(Math.max(best,gems)));featureResult.textContent="Score saved on this device: "+Math.max(best,gems)+" gems!";});}
+}
+function renderSaved(){const list=savedLooks();list.forEach((look,i)=>featureButton("Load "+look.name,()=>{chosen={...look.items};drawTabs();drawItems();drawLook();updateChallengeCheck();featureResult.textContent="Loaded "+look.name+" 💗";}));if(!list.length)featureResult.textContent="No saved looks yet. Save your first outfit!";}
+document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>openFeature(b.dataset.feature)));
 
 drawTabs();drawItems();drawLook();
 $("playGameBtn").onclick=()=>{$("homeScreen").style.display="none";$("gameScreen").style.display="block";startChallenge()};
