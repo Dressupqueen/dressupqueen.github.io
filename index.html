@@ -41,7 +41,7 @@ async function savePlayer(){
  if(!activeUser)return;
  clearTimeout(saveTimer);
  saveTimer=setTimeout(async()=>{
-  const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:Math.max(idx,0),updated_at:new Date().toISOString()});
+  const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:Math.max(idx+1,0),updated_at:new Date().toISOString()});
   if(error)accountMessage("Save error: "+error.message);
  },400);
 }
