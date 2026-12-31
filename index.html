@@ -36,6 +36,8 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 </head>
 <body>
 <header><a class="dqLogo" href="#" aria-label="Dress Up Queen home"><svg viewBox="0 0 64 64" role="img" aria-label="Crown logo"><defs><linearGradient id="dqgold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58b"/><stop offset="1" stop-color="#f3a92f"/></linearGradient></defs><path d="M8 20l12 10 12-18 12 18 12-10-6 29H14z" fill="url(#dqgold)" stroke="#c47a27" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 42h32v8H16z" fill="#f06ba9"/><circle cx="20" cy="17" r="4" fill="#f06ba9"/><circle cx="32" cy="9" r="4" fill="#f06ba9"/><circle cx="44" cy="17" r="4" fill="#f06ba9"/></svg><span>DRESS UP QUEEN<small>FASHION STUDIO</small></span></a><div class="headerRight"><div class="pill">💎 <span id="gems">8</span></div><button class="accountBtn" id="accountOpen">👤 Account</button></div></header>
+<main>
+<section class="homeScreen" id="homeScreen"><div class="homeCard"><div class="homeCrown">👑</div><div style="font-weight:1000;letter-spacing:2px;color:#8b58c9">DRESS UP QUEEN</div><h1>Find Your <span>Style.</span><br>Rule the Runway.</h1><p class="homeLead">Create fabulous outfits, take on five-minute fashion challenges, and earn gems as you style every model.</p><button class="primary homePlay" id="playGameBtn">▶ Play now</button><div class="howTo"><div class="howStep"><b>1. Pick your look</b><span>Explore 3,000 fashion activities and 3,000+ mix-and-match fashion pieces to explore.</span></div><div class="howStep"><b>2. Beat the timer</b><span>Match the inspiration before your five minutes are up.</span></div><div class="howStep"><b>3. Earn gems</b><span>Complete style goals, collect gems, and use hints when you need them.</span></div></div></div></section>
 <div class="adWrap" aria-label="Advertisement" style="width:360px;max-width:100%;margin:16px auto;text-align:center;overflow:hidden">
   <ins class="adsbygoogle"
        style="display:inline-block;width:360px;height:800px;max-width:100%"
@@ -43,8 +45,6 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
        data-ad-slot="1256336644"></ins>
 </div>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-<main>
-<section class="homeScreen" id="homeScreen"><div class="homeCard"><div class="homeCrown">👑</div><div style="font-weight:1000;letter-spacing:2px;color:#8b58c9">DRESS UP QUEEN</div><h1>Find Your <span>Style.</span><br>Rule the Runway.</h1><p class="homeLead">Create fabulous outfits, take on five-minute fashion challenges, and earn gems as you style every model.</p><button class="primary homePlay" id="playGameBtn">▶ Play now</button><div class="howTo"><div class="howStep"><b>1. Pick your look</b><span>Explore 3,000 fashion activities and 3,000+ mix-and-match fashion pieces to explore.</span></div><div class="howStep"><b>2. Beat the timer</b><span>Match the inspiration before your five minutes are up.</span></div><div class="howStep"><b>3. Earn gems</b><span>Complete style goals, collect gems, and use hints when you need them.</span></div></div></div></section>
 <div id="gameScreen" style="display:none">
 <div class="intro"><h1>Your Style. Your Rules. ✨</h1><p>Mix, match, and create a look that's totally you!</p><p style="font-weight:900;color:#9b65c5">3,000+ FASHION ACTIVITIES · 3,000+ STYLE PIECES ✨</p></div>
 
@@ -88,6 +88,10 @@ const wardrobe={
 "Nails":[["💅","Pink gloss nails"],["💎","Crystal nails"],["🌸","Flower nail art"],["🖤","Midnight nails"],["🎀","Bow nails"],["🌈","Rainbow nails"]]
 };
 const cats=Object.keys(wardrobe);let activeCat="Hair",gems=8,chosen={},challengeIndex=-1,secondsLeft=300,challengeClock=null,challengeDone=false;const $=id=>document.getElementById(id);
+$("playGameBtn").onclick=()=>{ $("homeScreen").style.display="none"; $("gameScreen").style.display="block"; try{startChallenge()}catch(error){console.error("Could not start game",error);$("gameScreen").style.display="none";$("homeScreen").style.display="grid";alert("The game could not start. Please refresh the page and try again.")}};
+$("accountOpen").onclick=()=>$("accountPanel").classList.add("show");
+$("accountClose").onclick=()=>$("accountPanel").classList.remove("show");
+
 const challenges=[
  {name:"Pop Star Sparkle",emoji:"👩‍🎤",person:"Mia",brief:"A bold look for a night out! Pink • Glitter • Stage-ready",hint:"POP STAR CLUE: Choose Sparkle gown from Dresses, Glitter eyes from Makeup, and Diamond necklace from Jewelry. These are the 3 pieces Mia is looking for!",best:{Dresses:"Sparkle gown",Makeup:"Glitter eyes",Jewelry:"Diamond necklace"}},
  {name:"Tropical Daydream",emoji:"👒",person:"Zoe",brief:"A sunny, beachy afternoon! Aqua • Flowers • Breezy",hint:"TROPICAL CLUE: Choose Floral sundress from Dresses, Strappy sandals from Shoes, and Shopping tote from Bags. These are the 3 pieces Zoe is looking for!",best:{Dresses:"Floral sundress",Shoes:"Strappy sandals",Bags:"Shopping tote"}},
@@ -215,13 +219,15 @@ function renderSaved(){const list=savedLooks();list.forEach((look,i)=>featureBut
 document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>openFeature(b.dataset.feature)));
 drawTabs();drawItems();drawLook();
 fetch("./model.webp.b64").then(r=>{if(!r.ok)throw new Error("model image unavailable");return r.text()}).then(b64=>{$("modelImage").src="data:image/webp;base64,"+b64.trim()}).catch(()=>{$("modelImage").alt="Full-body model image could not load";});
-$("playGameBtn").onclick=()=>{$("homeScreen").style.display="none";$("gameScreen").style.display="block";startChallenge()};
+
 const SUPABASE_URL="https://qvrvuquwtmvwetjvpzzp.supabase.co";
 const SUPABASE_KEY="sb_publishable__Mq60zpMtR5m9ggJYj_2HQ_nfr2DFyZ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let activeUser=null,saveTimer;
-const accountPanel=$("accountPanel");$("accountOpen").onclick=()=>accountPanel.classList.add("show");$("accountClose").onclick=()=>accountPanel.classList.remove("show");
+if(!window.supabase?.createClient){console.error("Supabase client library did not load");$("accountMsg").textContent="Account service could not load. Refresh the page and try again.";}
+const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;let activeUser=null,saveTimer;
+const accountPanel=$("accountPanel");
 function accountMessage(t){$("accountMsg").textContent=t}
 async function signInWithProvider(provider,label){
+ if(!db){accountMessage("Account service did not load. Refresh the page and try again.");return}
  const btn=$(provider==="google"?"googleSignInBtn":"microsoftSignInBtn");
  btn.disabled=true;accountMessage("Connecting to "+label+"…");
  try{
@@ -262,13 +268,13 @@ async function checkPokiPlayer(){
  }catch(error){/* Poki accounts may be disabled or unavailable outside Poki. */}
 }
 checkPokiPlayer();
-function savePlayer(){if(!activeUser)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:0,updated_at:new Date().toISOString()});if(error)accountMessage("Save error: "+error.message)},400)}
-async function loadPlayer(user){activeUser=user;const {data,error}=await db.from("player_saves").select("gems").eq("user_id",user.id).maybeSingle();if(error){accountMessage(error.message);return}if(data){gems=data.gems;gem()}else await db.from("player_saves").insert({user_id:user.id,gems,round_index:0});$("accountOpen").textContent="👤 "+(user.user_metadata?.username||"My account");$("signOutBtn").style.display="inline-block"}
-$("signUpBtn").onclick=async()=>{const email=$("accountEmail").value.trim(),username=$("accountUsername").value.trim(),password=$("accountPassword").value;if(!/^\S+@\S+\.\S+$/.test(email)){accountMessage("Enter a valid email address.");return}if(password.length<6){accountMessage("Password must be at least 6 characters.");return}const {data,error}=await db.auth.signUp({email,password,options:{data:{username:username||email.split("@")[0]}}});if(error){accountMessage(error.message);return}if(data.session){await loadPlayer(data.user);accountMessage("Account created! Your progress will save.")}else accountMessage("Check your email for the confirmation link, then log in.")};
-$("signInBtn").onclick=async()=>{const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(!email||!password){accountMessage("Enter your email and password.");return}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){accountMessage(error.message);return}await loadPlayer(data.user);accountMessage("Welcome back! Your gems are loaded.")};
-$("forgotPasswordBtn").onclick=async()=>{const email=$("accountEmail").value.trim();if(!email){accountMessage("Enter your email address first.");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});accountMessage(error?"Password reset error: "+error.message:"Password reset email sent. Check your inbox.")};
-$("signOutBtn").onclick=async()=>{await db.auth.signOut();activeUser=null;accountMessage("Logged out.");$("accountOpen").textContent="👤 Account";$("signOutBtn").style.display="none"};
-db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!activeUser)loadPlayer(session.user);if(!session)activeUser=null});
-(async()=>{const {data}=await db.auth.getSession();if(data.session)await loadPlayer(data.session.user)})();
+function savePlayer(){if(!activeUser||!db)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{const {error}=await db.from("player_saves").upsert({user_id:activeUser.id,gems,round_index:0,updated_at:new Date().toISOString()});if(error)accountMessage("Save error: "+error.message)},400)}
+async function loadPlayer(user){if(!db){accountMessage("Account service did not load. Refresh the page and try again.");return}activeUser=user;const {data,error}=await db.from("player_saves").select("gems").eq("user_id",user.id).maybeSingle();if(error){accountMessage(error.message);return}if(data){gems=data.gems;gem()}else await db.from("player_saves").insert({user_id:user.id,gems,round_index:0});$("accountOpen").textContent="👤 "+(user.user_metadata?.username||"My account");$("signOutBtn").style.display="inline-block"}
+$("signUpBtn").onclick=async()=>{if(!db){accountMessage("Account service did not load. Refresh the page and try again.");return}const email=$("accountEmail").value.trim(),username=$("accountUsername").value.trim(),password=$("accountPassword").value;if(!/^\S+@\S+\.\S+$/.test(email)){accountMessage("Enter a valid email address.");return}if(password.length<6){accountMessage("Password must be at least 6 characters.");return}const {data,error}=await db.auth.signUp({email,password,options:{data:{username:username||email.split("@")[0]}}});if(error){accountMessage(error.message);return}if(data.session){await loadPlayer(data.user);accountMessage("Account created! Your progress will save.")}else accountMessage("Check your email for the confirmation link, then log in.")};
+$("signInBtn").onclick=async()=>{if(!db){accountMessage("Account service did not load. Refresh the page and try again.");return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(!email||!password){accountMessage("Enter your email and password.");return}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){accountMessage(error.message);return}await loadPlayer(data.user);accountMessage("Welcome back! Your gems are loaded.")};
+$("forgotPasswordBtn").onclick=async()=>{if(!db){accountMessage("Account service did not load. Refresh the page and try again.");return}const email=$("accountEmail").value.trim();if(!email){accountMessage("Enter your email address first.");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});accountMessage(error?"Password reset error: "+error.message:"Password reset email sent. Check your inbox.")};
+$("signOutBtn").onclick=async()=>{if(!db)return;await db.auth.signOut();activeUser=null;accountMessage("Logged out.");$("accountOpen").textContent="👤 Account";$("signOutBtn").style.display="none"};
+if(db){db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!activeUser)loadPlayer(session.user);if(!session)activeUser=null});
+(async()=>{const {data}=await db.auth.getSession();if(data.session)await loadPlayer(data.session.user)})()}
 </script>
 </body></html>
