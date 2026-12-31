@@ -31,7 +31,7 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 
 .featureBar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;justify-content:center}.featureBar button{background:#fff;border:1px solid #efd9ed;color:#7952a5;border-radius:13px;padding:10px 13px;font-weight:850}.featurePanel{display:none;background:#fffdfd;border:2px solid white;border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #674b7712}.featurePanel.show{display:block}.featurePanel h2{margin:0 0 8px;color:#814bb5}.featurePanel p{color:#806f8a;margin:5px 0 12px}.featureGrid{display:flex;gap:8px;flex-wrap:wrap}.featureGrid button{background:#f6eff9;color:#7952a5;border-radius:12px;padding:10px 13px;font-weight:850}.featurePanel input{padding:10px;border:1px solid #eadced;border-radius:10px;font:inherit;max-width:220px}.savedLook{display:inline-flex;gap:8px;align-items:center;background:#fff4fa;border:1px solid #f1d8e8;border-radius:12px;padding:9px;margin:4px}.featureNote{font-weight:800;color:#8b58c9;margin-top:10px}.vipItem{position:relative}.vipItem:after{content:"👑 VIP";font-size:10px;color:#a36a20;margin-left:auto}
 
-</style>
+.babyJudgePortrait{background:linear-gradient(135deg,#fff1f8,#f0eaff);border:1px solid #f0d7eb;border-radius:18px;padding:14px 18px;text-align:center;min-width:190px}.babyJudgePic{font-size:76px;line-height:1.2;filter:drop-shadow(0 5px 4px #9c6a8b33)}.babyJudgeName{font-weight:1000;letter-spacing:2px;color:#8b58c9}.babyJudgeCaption{font-size:12px;color:#806f8a;margin-top:4px}</style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6031913905842504" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -47,7 +47,7 @@ main{max-width:1260px;margin:auto;padding:22px 18px 40px}.intro{text-align:cente
 </div>
 
 <div class="featureBar" aria-label="Extra fashion features">
-<button data-feature="battle">⚔️ Fashion Battle</button><button data-feature="daily">🌞 Daily Challenge</button><button data-feature="runway">✨ Runway Show</button><button data-feature="makeup">💄 Makeup Studio</button><button data-feature="nails">💅 Nail Salon</button><button data-feature="unlock">🔓 Closet Unlocks</button><button data-feature="save">💗 Save Looks</button><button data-feature="vip">👑 VIP Closet</button><button data-feature="leaderboard">🏆 Leaderboard</button><button data-feature="models">👸 Models</button><button data-feature="studio">🌈 Studio Themes</button><button data-feature="achievements">🏅 Achievements</button><button data-feature="search">🔎 Find Clothes</button><button data-feature="sound">🔊 Sound</button><button data-feature="rating">⭐ Style Rating</button><button data-feature="wheel">🎡 Style Wheel</button><button data-feature="colors">🎨 Color Studio</button><button data-feature="photo">📸 Photo Booth</button><button data-feature="compare">🪞 Outfit Check</button><button data-feature="quiz">🧠 Style Quiz</button><button data-feature="catalog">📚 Fashion Catalog</button><button data-feature="journal">📔 Style Journal</button><button data-feature="trends">🔥 Trend Forecast</button><button data-feature="closet">🛍️ Closet Checklist</button><button data-feature="mega">💖 3,000 Fashion Activities</button>
+<button data-feature="battle">⚔️ Fashion Battle</button><button data-feature="daily">🌞 Daily Challenge</button><button data-feature="runway">✨ Runway Show</button><button data-feature="makeup">💄 Makeup Studio</button><button data-feature="nails">💅 Nail Salon</button><button data-feature="unlock">🔓 Closet Unlocks</button><button data-feature="save">💗 Save Looks</button><button data-feature="vip">👑 VIP Closet</button><button data-feature="leaderboard">🏆 Leaderboard</button><button data-feature="models">👸 Models</button><button data-feature="studio">🌈 Studio Themes</button><button data-feature="achievements">🏅 Achievements</button><button data-feature="search">🔎 Find Clothes</button><button data-feature="sound">🔊 Sound</button><button data-feature="rating">⭐ Style Rating</button><button data-feature="wheel">🎡 Style Wheel</button><button data-feature="colors">🎨 Color Studio</button><button data-feature="photo">📸 Photo Booth</button><button data-feature="compare">🪞 Outfit Check</button><button data-feature="quiz">🧠 Style Quiz</button><button data-feature="catalog">📚 Fashion Catalog</button><button data-feature="journal">📔 Style Journal</button><button data-feature="trends">🔥 Trend Forecast</button><button data-feature="closet">🛍️ Closet Checklist</button><button data-feature="mega">💖 3,000 Fashion Activities</button><button data-feature="judge">👶⚖️ Baby Judge</button>
 </div>
 <section class="featurePanel" id="featurePanel"><h2 id="featureTitle">Fashion fun!</h2><p id="featureDesc">Choose a feature to get started.</p><div class="featureGrid" id="featureControls"></div><div id="featureResult" class="featureNote"></div></section>
 <div class="game">
@@ -168,6 +168,29 @@ function openFeature(name){
  if(name==="journal"){show("📔 Style Journal","Write a name for the outfit you are creating. Your note is saved on this device.");const input=document.createElement("input");input.placeholder="Name this look...";featureControls.append(input);featureButton("Save journal note",()=>{if(!input.value.trim()){featureResult.textContent="Type a name first.";return}const notes=JSON.parse(localStorage.getItem("dqJournal")||"[]");notes.unshift({name:input.value.trim(),date:new Date().toLocaleDateString()});localStorage.setItem("dqJournal",JSON.stringify(notes.slice(0,30)));featureResult.textContent="📔 Saved: "+input.value.trim();});}
  if(name==="trends"){show("🔥 Trend Forecast","Pick a trend and build a look around it.");[["🎀","Coquette bows"],["🪩","Disco glam"],["👟","Sporty chic"],["🧥","Quiet luxury"],["🦋","Butterfly details"],["💿","Y2K revival"]].forEach(([e,n])=>featureButton(e+" "+n,()=>{featureResult.textContent="Trend selected: "+n+" — style your model with this trend!";$("challengeTitle").textContent="Trend: "+n;}));}
 
+ if(name==="judge"){
+  show("👶⚖️ Baby Judge","Meet the tiny fashion judge! She checks your outfit against the current challenge and tells you how close it is to perfect.");
+  const portrait=document.createElement("div");
+  portrait.className="babyJudgePortrait";
+  portrait.innerHTML='<div class="babyJudgePic" role="img" aria-label="Cute baby judge holding a gavel">👶🏻⚖️</div><div class="babyJudgeName">BABY JUDGE</div><div class="babyJudgeCaption">The tiniest judge with the biggest fashion opinions!</div>';
+  featureControls.append(portrait);
+  featureButton("🔨 Judge my outfit!",()=>{
+   const c=challenges[challengeIndex];
+   if(!c){featureResult.textContent="Start a fashion challenge first, then come back for your verdict!";return}
+   const keys=Object.keys(c.best);
+   const matched=keys.filter(k=>chosen[k]===c.best[k]);
+   const score=Math.round(matched.length/keys.length*100);
+   const missing=keys.filter(k=>chosen[k]!==c.best[k]);
+   const verdict=score===100?"PERFECT! 👑":score>=67?"SO CLOSE TO PERFECT! 💖":score>=34?"A CUTE START! ✨":"KEEP STYLING, QUEEN! 🎀";
+   const words=score===100?"The baby judge is clapping! Every inspiration piece matches.":score>=67?"The baby judge says you're nearly there. Just fix "+missing.join(", ")+".":score>=34?"The baby judge sees potential! Try matching "+missing.join(" and ")+".":"The baby judge says: let's follow the challenge clues and try "+missing.join(", ")+".";
+   featureResult.textContent="⚖️ "+verdict+" · "+score+"/100 perfect points · "+matched.length+" of "+keys.length+" matches. "+words;
+   $("message").textContent="Baby Judge verdict: "+score+"/100 — "+verdict;
+  });
+  featureButton("📋 Show what she wants",()=>{
+   const c=challenges[challengeIndex];
+   featureResult.textContent="Baby Judge's perfect outfit list: "+Object.entries(c.best).map(([cat,item])=>cat+": "+item).join(" · ")+".";
+  });
+ }
  if(name==="mega"){
   show("💖 3,000 Fashion Activities","Browse a huge set of themed styling missions and unlock 3,000 extra fashion pieces across all wardrobe categories.");
   featureButton("🎲 Give me a random mission",()=>{const m=megaMissions[Math.floor(Math.random()*megaMissions.length)];$("challengeTitle").textContent="Mission #"+m.id+": "+m.theme;$("challengeBrief").textContent=m.vibe+" · "+m.color+" · Focus: "+m.category;activeCat=m.category;drawTabs();drawItems();featureResult.textContent="Mission "+m.id+" of 3,000: Create a "+m.vibe+" "+m.color+" look for "+m.theme+". Start with the "+m.category+" category!";});
